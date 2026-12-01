@@ -14,8 +14,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Заставку показываем один раз за визит и не показываем тем, кто отключил анимации
+    try {
+      if (sessionStorage.getItem('introSeen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('no-intro');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+
+<!-- Заставка: анимация логотипа при первом входе -->
+<div class="intro" id="intro">
+  <video class="logo-video intro__video" id="introVideo" muted playsinline preload="auto" aria-hidden="true">
+    <source src="assets/logo-anim.webm" type="video/webm">
+    <source src="assets/logo-anim.mp4" type="video/mp4">
+  </video>
+  <button class="intro__skip" id="introSkip" type="button">Пропустить</button>
+</div>
 
 <!-- Фон: течение воды, мягкие пятна света и пузырьки родника -->
 <div class="bg" aria-hidden="true">
@@ -188,7 +205,13 @@
   <section class="section section--tight" id="visit">
     <div class="container">
       <div class="visit reveal">
-        <div>
+        <div class="visit__logo">
+          <video class="logo-video" id="visitVideo" muted loop playsinline preload="none" poster="assets/logo-anim-poster.jpg" aria-hidden="true">
+            <source src="assets/logo-anim.webm" type="video/webm">
+            <source src="assets/logo-anim.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="visit__text">
           <p class="label label--light">〔06〕 Впервые у нас?</p>
           <h2>Приходите <span class="hand hand--inline">в гости</span></h2>
           <ul class="visit__list">
@@ -197,10 +220,10 @@
             <li><b>Как одеться.</b> Как вам удобно, специального дресс-кода нет.</li>
             <li><b>Вопросы.</b> Напишите нам в Telegram или Instagram — ответим и встретим.</li>
           </ul>
-        </div>
-        <div class="visit__actions">
-          <a class="btn btn--light" data-link="map" target="_blank" rel="noopener">Построить маршрут</a>
-          <a class="btn btn--outline-light" data-link="telegram" target="_blank" rel="noopener">Написать нам</a>
+          <div class="visit__actions">
+            <a class="btn btn--light" data-link="map" target="_blank" rel="noopener">Построить маршрут</a>
+            <a class="btn btn--outline-light" data-link="telegram" target="_blank" rel="noopener">Написать нам</a>
+          </div>
         </div>
       </div>
     </div>

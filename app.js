@@ -240,6 +240,46 @@ function setupBackground() {
   }, { passive: true });
 }
 
+// ---------- Анимация логотипа ----------
+const INTRO_END = 4.3; // к этой секунде логотип собран полностью — дальше заставку не держим
+
+function setupIntro() {
+  const intro = $('#intro');
+  if (document.documentElement.classList.contains('no-intro')) return intro.remove();
+  const video = $('#introVideo');
+  document.documentElement.classList.add('intro-active');
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    intro.classList.add('intro--hide');
+    document.documentElement.classList.remove('intro-active');
+    setTimeout(() => intro.remove(), 900);
+  };
+  video.addEventListener('timeupdate', () => { if (video.currentTime >= INTRO_END) finish(); });
+  video.addEventListener('ended', finish);
+  $('#introSkip').addEventListener('click', finish);
+  // Если браузер не дал запустить видео (режим энергосбережения) — показываем готовый логотип и уходим
+  video.play().catch(() => {
+    video.poster = 'assets/logo-anim-poster.jpg';
+    setTimeout(finish, 1500);
+  });
+  setTimeout(finish, 7000);
+}
+
+function setupVisitVideo() {
+  const video = $('#visitVideo');
+  if (!video || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Играет, только пока блок на экране
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.35 }).observe(video);
+}
+
 // ---------- Интерфейс ----------
 let revealObserver;
 function observeReveal() {
@@ -292,6 +332,8 @@ function setupUI() {
 }
 
 async function init() {
+  setupIntro();
+  setupVisitVideo();
   setupBackground();
   setupUI();
   observeReveal();

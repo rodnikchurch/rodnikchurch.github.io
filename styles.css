@@ -11,6 +11,7 @@
   --brand-deep: #182F86;
   --brand-2: #3F7BF2;
   --brand-3: #7DB7F8;
+  --logo-blue: #1E3FB0; /* фон анимации логотипа */
   --gold: #B5844A;
   --grad: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 55%, var(--brand-3) 100%);
   --radius: 22px;
@@ -261,14 +262,41 @@ p { margin: 0; }
 
 /* Впервые у нас */
 .visit {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.4fr auto; gap: 40px; align-items: end;
-  padding: clamp(32px, 6vw, 64px); border-radius: 32px; background: var(--brand); color: #fff;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center;
+  padding: clamp(32px, 6vw, 64px); border-radius: 32px; background: var(--logo-blue); color: #fff;
 }
-.visit::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .2); box-shadow: 0 0 0 50px rgba(255, 255, 255, .05), 0 0 0 100px rgba(255, 255, 255, .03); }
-.visit > * { position: relative; }
+.visit__logo { order: 2; display: flex; justify-content: center; }
+.visit__logo video { width: 100%; max-width: 380px; }
 .visit__list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; font-size: 1.05rem; color: rgba(255, 255, 255, .85); }
 .visit__list b { color: #fff; }
-.visit__actions { display: flex; flex-direction: column; gap: 12px; }
+.visit__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* Анимация логотипа: фон видео совпадает с --logo-blue, края мягко растворяются */
+.logo-video {
+  display: block; aspect-ratio: 1; background: var(--logo-blue); object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+
+/* Заставка */
+.intro {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: var(--logo-blue); transition: opacity .8s ease, visibility .8s;
+}
+.no-intro .intro { display: none; }
+.intro--hide { opacity: 0; visibility: hidden; }
+.intro__video { width: min(80vw, 460px); transition: transform 1s ease; }
+.intro--hide .intro__video { transform: scale(1.1); }
+.intro__skip {
+  position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  min-height: 44px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .8);
+  font: 600 14px var(--font-body); transition: background .2s, color .2s;
+}
+.intro__skip:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.intro-active body { overflow: hidden; }
+/* Главный экран проявляется после заставки */
+.intro-active .hero .reveal { opacity: 0; transform: translateY(26px); }
 
 /* Подвал */
 .footer { background: #0E1A3D; color: #fff; padding: 72px 0 28px; }
@@ -314,8 +342,9 @@ p { margin: 0; }
   .beliefs { grid-template-columns: repeat(2, 1fr); }
   .kids { grid-template-columns: 1fr; }
   .kids__art { height: 220px; }
-  .visit { grid-template-columns: 1fr; align-items: start; }
-  .visit__actions { flex-direction: row; flex-wrap: wrap; }
+  .visit { grid-template-columns: 1fr; align-items: start; gap: 8px; }
+  .visit__logo { order: 0; }
+  .visit__logo video { max-width: 260px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__grid > :first-child { grid-column: 1 / -1; }
 }
