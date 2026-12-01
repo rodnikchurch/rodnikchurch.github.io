@@ -1,0 +1,85 @@
+# Админка сайта. Новости и проповеди сюда не входят — они приходят из Telegram-канала сами.
+backend:
+  name: github
+  repo: rodnikchurch/rodnikchurch.github.io
+  branch: main
+  commit_messages:
+    update: "Админка: изменено «{{slug}}»"
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: settings
+    label: "Сайт"
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: "Расписание и контакты"
+        file: content/site.json
+        format: json
+        fields:
+          - name: regular
+            label: "Регулярные богослужения"
+            label_singular: "богослужение"
+            widget: list
+            summary: "{{fields.time}} — {{fields.title}}"
+            fields:
+              - name: day
+                label: "День недели"
+                widget: select
+                options:
+                  - { label: "Воскресенье", value: 0 }
+                  - { label: "Понедельник", value: 1 }
+                  - { label: "Вторник", value: 2 }
+                  - { label: "Среда", value: 3 }
+                  - { label: "Четверг", value: 4 }
+                  - { label: "Пятница", value: 5 }
+                  - { label: "Суббота", value: 6 }
+              - { name: time, label: "Время (ЧЧ:ММ)", widget: string, pattern: ['^\d{1,2}:\d{2}$', "Например 10:00"] }
+              - { name: title, label: "Название", widget: string }
+              - { name: note, label: "Короткое описание", widget: string, required: false }
+              - { name: duration, label: "Длительность, минут", widget: number, value_type: int, default: 90 }
+          - name: events
+            label: "Особые события (праздники, конференции)"
+            label_singular: "событие"
+            hint: "Прошедшие события скрываются на сайте сами."
+            widget: list
+            required: false
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: date, label: "Дата", widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { name: time, label: "Время (ЧЧ:ММ)", widget: string, pattern: ['^\d{1,2}:\d{2}$', "Например 18:00"] }
+              - { name: title, label: "Название", widget: string }
+              - { name: note, label: "Описание", widget: text, required: false }
+          - { name: address, label: "Адрес", widget: string }
+          - name: links
+            label: "Ссылки"
+            widget: object
+            fields:
+              - { name: telegram, label: "Telegram", widget: string }
+              - { name: instagram, label: "Instagram", widget: string }
+              - { name: map, label: "Карта (2ГИС)", widget: string }
+
+      - name: kids
+        label: "Детское служение"
+        file: content/kids.json
+        format: json
+        fields:
+          - { name: title, label: "Название служения", widget: string }
+          - { name: intro, label: "Вступление", widget: text }
+          - { name: verse, label: "Стих", widget: text }
+          - name: groups
+            label: "Карточки"
+            label_singular: "карточку"
+            widget: list
+            summary: "{{fields.icon}} {{fields.title}}"
+            fields:
+              - { name: icon, label: "Эмодзи", widget: string }
+              - { name: title, label: "Заголовок", widget: string }
+              - { name: text, label: "Текст", widget: text }
+          - name: keywords
+            label: "Слова для подбора детских новостей из Telegram"
+            widget: list
+            field: { name: word, label: "Слово", widget: string }

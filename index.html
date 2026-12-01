@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Церковь «Родник» — Караганда</title>
+  <meta name="description" content="Карагандинская церковь «Родник» евангельских христиан-баптистов. Богослужения каждое воскресенье в 10:00 и 12:00, пр. Строителей 1г. Новости, проповеди, детское служение.">
+  <meta name="theme-color" content="#2548C4">
+  <meta property="og:title" content="Церковь «Родник» — Караганда">
+  <meta property="og:description" content="Богослужения каждое воскресенье в 10:00 и 12:00. Приходите!">
+  <meta property="og:image" content="assets/logo.jpg">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Фон: течение воды, мягкие пятна света и пузырьки родника -->
+<div class="bg" aria-hidden="true">
+  <span class="bg__blob bg__blob--1"></span>
+  <span class="bg__blob bg__blob--2"></span>
+  <span class="bg__blob bg__blob--3"></span>
+  <div class="bg__parallax" id="bgParallax">
+    <svg class="bg__waves" id="bgWaves" viewBox="0 0 1440 1400" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="bg__bubbles" id="bgBubbles"></div>
+</div>
+
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a class="brand" href="#top" aria-label="Церковь Родник — на главную">
+      <img src="assets/logo.jpg" alt="Логотип церкви Родник" width="44" height="44">
+      <span class="brand__text">
+        <span class="brand__name">Родник</span>
+        <span class="brand__sub">церковь ЕХБ · Караганда</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#schedule">Расписание</a>
+      <a href="#news">Новости</a>
+      <a href="#sermons">Проповеди</a>
+      <a href="#kids">Детям</a>
+      <a href="#about">О церкви</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn--primary header__cta" href="#visit">Прийти в гости</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="hero__ripples" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="container hero__grid">
+      <div class="hero__text reveal">
+        <p class="label">〔 Караганда · евангельские христиане-баптисты 〕</p>
+        <h1 class="hero__title">Церковь<br><span class="grad">«Родник»</span></h1>
+        <p class="hand">добро пожаловать домой</p>
+        <blockquote class="verse">
+          «Вода, которую Я дам ему, сделается в нём источником воды, текущей в жизнь вечную»
+          <cite>Евангелие от Иоанна 4:14</cite>
+        </blockquote>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#schedule">Расписание служений</a>
+          <a class="btn btn--ghost" href="#news">Новости церкви</a>
+        </div>
+      </div>
+
+      <aside class="next reveal" aria-live="polite">
+        <p class="label label--small">Ближайшее богослужение</p>
+        <p class="next__when" id="nextWhen">—</p>
+        <p class="next__title" id="nextTitle">Загружаем расписание…</p>
+        <div class="countdown" id="countdown" aria-label="До начала">
+          <div><b data-cd="d">0</b><span>дн</span></div>
+          <div><b data-cd="h">0</b><span>ч</span></div>
+          <div><b data-cd="m">0</b><span>мин</span></div>
+        </div>
+        <a class="next__place" id="nextPlace" href="#contacts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span id="nextAddress"></span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Слово Божье</span><span>Молитва</span><span>Хвала</span><span>Общение</span><span>Дети</span><span>Молодёжь</span><span>Семья</span><span>Благодать</span>
+      <span>Слово Божье</span><span>Молитва</span><span>Хвала</span><span>Общение</span><span>Дети</span><span>Молодёжь</span><span>Семья</span><span>Благодать</span>
+    </div>
+  </div>
+
+  <!-- 01 Расписание -->
+  <section class="section" id="schedule">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="label">〔01〕 Расписание</p>
+        <h2>Богослужения <span class="grad">каждое воскресенье</span></h2>
+        <p class="section__lead">Приходите на любое из двух служений. Будем рады видеть вас и ваших близких.</p>
+      </div>
+      <div class="schedule" id="scheduleRegular"></div>
+      <div id="eventsBlock" hidden>
+        <h3 class="subhead reveal">Особые события</h3>
+        <div class="events" id="scheduleEvents"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Новости -->
+  <section class="section section--tint" id="news">
+    <div class="container">
+      <div class="section__head section__head--row reveal">
+        <div>
+          <p class="label">〔02〕 Новости</p>
+          <h2>Жизнь <span class="grad">церкви</span></h2>
+        </div>
+        <a class="link-arrow" data-link="telegram" target="_blank" rel="noopener">Все новости в Telegram →</a>
+      </div>
+      <div class="news" id="newsList"></div>
+      <div class="center">
+        <button class="btn btn--ghost" id="newsMore" hidden>Показать ещё</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Проповеди -->
+  <section class="section" id="sermons">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="label">〔03〕 Проповеди</p>
+        <h2>Слово <span class="grad">с воскресных служений</span></h2>
+        <p class="section__lead">Тема, проповедник и место из Писания. Нажмите, чтобы открыть текст.</p>
+      </div>
+      <ol class="sermons" id="sermonList"></ol>
+      <div class="center">
+        <button class="btn btn--ghost" id="sermonsMore" hidden>Показать ещё</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Детское служение -->
+  <section class="section section--warm" id="kids">
+    <div class="container">
+      <div class="kids reveal">
+        <div class="kids__intro">
+          <p class="label">〔04〕 Детское служение</p>
+          <h2 id="kidsTitle">Детям</h2>
+          <p class="section__lead" id="kidsIntro"></p>
+          <blockquote class="verse verse--small" id="kidsVerse"></blockquote>
+        </div>
+        <div class="kids__art" aria-hidden="true">
+          <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+          <span class="kids__crown">👑</span>
+        </div>
+      </div>
+      <div class="groups" id="kidsGroups"></div>
+      <div id="kidsNewsBlock" hidden>
+        <h3 class="subhead reveal">Новости детского служения</h3>
+        <div class="news news--compact" id="kidsNews"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 О церкви -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="label">〔05〕 О церкви</p>
+        <h2>Во что <span class="grad">мы верим</span></h2>
+        <p class="section__lead">Мы — община евангельских христиан-баптистов. В центре нашей жизни Иисус Христос и Священное Писание.</p>
+      </div>
+      <div class="beliefs">
+        <article class="card reveal"><span class="card__num">/01</span><h3>Библия</h3><p>Священное Писание богодухновенно и является высшим авторитетом для веры и жизни.</p></article>
+        <article class="card reveal"><span class="card__num">/02</span><h3>Спасение</h3><p>Человек спасается по благодати через веру в Иисуса Христа, умершего за наши грехи и воскресшего.</p></article>
+        <article class="card reveal"><span class="card__num">/03</span><h3>Крещение</h3><p>Водное крещение совершается над теми, кто сознательно уверовал и решил следовать за Христом.</p></article>
+        <article class="card reveal"><span class="card__num">/04</span><h3>Церковь</h3><p>Церковь — это семья верующих, где каждый служит своими дарами и поддерживает другого.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Первый раз -->
+  <section class="section section--tight" id="visit">
+    <div class="container">
+      <div class="visit reveal">
+        <div>
+          <p class="label label--light">〔06〕 Впервые у нас?</p>
+          <h2>Приходите <span class="hand hand--inline">в гости</span></h2>
+          <ul class="visit__list">
+            <li><b>Когда.</b> Каждое воскресенье, в 10:00 или в 12:00.</li>
+            <li><b>Где.</b> <span data-text="address"></span>.</li>
+            <li><b>Как одеться.</b> Как вам удобно, специального дресс-кода нет.</li>
+            <li><b>Вопросы.</b> Напишите нам в Telegram или Instagram — ответим и встретим.</li>
+          </ul>
+        </div>
+        <div class="visit__actions">
+          <a class="btn btn--light" data-link="map" target="_blank" rel="noopener">Построить маршрут</a>
+          <a class="btn btn--outline-light" data-link="telegram" target="_blank" rel="noopener">Написать нам</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="container footer__grid">
+    <div>
+      <a class="brand brand--footer" href="#top">
+        <img src="assets/logo.jpg" alt="" width="44" height="44">
+        <span class="brand__text">
+          <span class="brand__name">Родник</span>
+          <span class="brand__sub">Карагандинская церковь ЕХБ</span>
+        </span>
+      </a>
+      <p class="footer__muted">«Приидите ко Мне, все труждающиеся и обремененные, и Я успокою вас». Мф. 11:28</p>
+    </div>
+    <div>
+      <p class="label label--small">Адрес</p>
+      <p class="footer__muted"><span data-text="address"></span><br>Воскресенье · 10:00 и 12:00</p>
+      <a class="link-arrow" data-link="map" target="_blank" rel="noopener">Открыть в 2ГИС →</a>
+    </div>
+    <div>
+      <p class="label label--small">Мы в соцсетях</p>
+      <ul class="socials">
+        <li><a data-link="telegram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.3l-5-1.5c-1.1-.3-1.1-1.1.2-1.6L20.6 2.8c.9-.3 1.7.2 1.3 1.5Z"/></svg>
+          Telegram</a></li>
+        <li><a data-link="instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4 2.3 2.3 4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1C2.3 20 4 21.7 7.9 21.9 9 22 9.3 22 12 22s3 0 4.1-.1c3.9-.2 5.6-1.9 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1C21.7 4 20 2.3 16.1 2.1 15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.8.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.8-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.2 4 8 3.9c1-.1 1.3-.1 4-.1Z"/></svg>
+          Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© <span id="year"></span> Церковь «Родник», Караганда</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<dialog class="modal" id="postModal">
+  <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+  <img class="modal__cover" id="modalCover" alt="">
+  <div class="modal__body">
+    <p class="label label--small" id="modalMeta"></p>
+    <h3 id="modalTitle"></h3>
+    <div class="modal__text" id="modalText"></div>
+    <a class="link-arrow" id="modalLink" target="_blank" rel="noopener">Открыть в Telegram →</a>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

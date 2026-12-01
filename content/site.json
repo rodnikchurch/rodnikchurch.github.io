@@ -1,0 +1,13 @@
+{
+  "address": "г. Караганда, пр. Строителей, 1г",
+  "links": {
+    "telegram": "https://t.me/RodnikChurch",
+    "instagram": "https://www.instagram.com/rodnik.churchh/",
+    "map": "https://2gis.kz/karaganda/search/проспект Строителей 1г"
+  },
+  "regular": [
+    { "day": 0, "time": "10:00", "duration": 90, "title": "Первое богослужение", "note": "Хвала, молитва и проповедь Слова Божьего" },
+    { "day": 0, "time": "12:00", "duration": 90, "title": "Второе богослужение", "note": "Хвала, молитва и проповедь Слова Божьего" }
+  ],
+  "events": []
+}
