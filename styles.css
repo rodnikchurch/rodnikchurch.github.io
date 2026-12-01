@@ -259,6 +259,7 @@ p { margin: 0; }
 /* О церкви */
 .beliefs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .beliefs h3 { font-size: 1.3rem; margin-top: 28px; }
+.about__note { margin-top: 32px; color: var(--muted); font-size: 15px; text-align: center; }
 
 /* Впервые у нас */
 .visit {
